@@ -1,0 +1,153 @@
+/* public/css/style.css */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Tahoma, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    margin: 0 0 20px;
+    color: #1f2d3d;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 10px;
+    color: #555;
+}
+
+/* Links */
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+button,
+.btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover,
+.btn:hover {
+    background: #1d4ed8;
+}
+
+/* Delete button */
+form button[type="submit"].delete,
+td form button {
+    background: #dc2626;
+}
+
+td form button:hover {
+    background: #b91c1c;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+label {
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+input[type="checkbox"] {
+    margin-right: 6px;
+}
+
+/* Forms inside a card */
+form {
+    margin-bottom: 15px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 15px;
+}
+
+th {
+    background: #1f2d3d;
+    color: #fff;
+    text-align: left;
+    padding: 12px;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:hover td {
+    background: #f1f5f9;
+}
+
+td form {
+    display: inline;
+    margin: 0 8px 0 0;
+}
+
+/* Validation errors */
+ul[style*="red"],
+.errors {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #b91c1c;
+    padding: 10px 30px;
+    border-radius: 6px;
+    max-width: 500px;
+}
+
+/* Success message */
+.success {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
