@@ -10,6 +10,6 @@ class Student extends Model
 
     public function courses()
     {
-        return $this->belongsToMany(Course::class)->withPivot('course_group_id')->withTimestamps();
+        return $this->belongsToMany(Course::class)->using(Enrollment::class)->withPivot('course_group_id', 'midterm', 'final')->withTimestamps();
     }
 }

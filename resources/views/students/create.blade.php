@@ -4,6 +4,8 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+    @include('partials.nav', ['area' => 'admin'])
+
     <h2>add new student</h2>
 
     @if ($errors->any())

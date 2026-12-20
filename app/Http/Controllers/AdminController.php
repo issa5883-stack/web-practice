@@ -15,6 +15,10 @@ class AdminController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
+        if (session()->has('student_login_id')) {
+            return redirect()->route('my-courses.index');
+        }
+
         return view('admin.login');
     }
 
@@ -29,6 +33,7 @@ class AdminController extends Controller
 
         if ($admin && Hash::check($request->password, $admin->password)) {
             $request->session()->regenerate();
+            session()->forget('student_login_id'); // admin or student, never both
             session(['admin_id' => $admin->id]);
             return redirect()->route('admin.dashboard');
         }

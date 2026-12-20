@@ -17,7 +17,7 @@ class Course extends Model
 
     public function students()
     {
-        return $this->belongsToMany(Student::class)->withPivot('course_group_id');
+        return $this->belongsToMany(Student::class)->using(Enrollment::class)->withPivot('course_group_id', 'midterm', 'final');
     }
 
     public function groups()

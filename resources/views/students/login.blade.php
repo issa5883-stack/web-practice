@@ -27,5 +27,7 @@
 
         <button type="submit">Login</button>
     </form>
+
+    <p><a href="{{ route('admin.login') }}">Admin login</a></p>
 </body>
 </html>

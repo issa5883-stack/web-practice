@@ -4,6 +4,8 @@
         <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     </head>
     <body>
+    @include('partials.nav', ['area' => 'admin'])
+
         <div class="container">
             <h1>Edit Student</h1>
 

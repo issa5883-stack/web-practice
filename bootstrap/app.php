@@ -12,7 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Short names to use in routes: ->middleware('admin') / ->middleware('student')
+        $middleware->alias([
+            'admin'   => \App\Http\Middleware\AdminLoggedIn::class,
+            'student' => \App\Http\Middleware\StudentLoggedIn::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

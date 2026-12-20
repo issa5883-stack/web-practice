@@ -8,6 +8,8 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 </head>
 <body>
+    @include('partials.nav', ['area' => 'admin'])
+
     <div class="container mt-5">
         <h1>Enrollment Form</h1>
 

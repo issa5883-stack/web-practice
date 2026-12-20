@@ -23,8 +23,9 @@
     </style>
 </head>
 <body>
+    @include('partials.nav', ['area' => 'admin'])
+
     <h1>Course Groups</h1>
-    <p><a href="{{ route('admin.dashboard') }}">&larr; Dashboard</a></p>
 
     @if(session('success'))
         <p style="color: green;">{{ session('success') }}</p>

@@ -6,8 +6,6 @@
     <title>My Courses</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <style>
-        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-        .top-bar h1 { margin-bottom: 0; }
         .summary { color: var(--muted); margin: 8px 0 24px; }
 
         .alert-error {
@@ -38,13 +36,9 @@
     </style>
 </head>
 <body>
-    <div class="top-bar">
-        <h1>My Courses - {{ $student->name }}</h1>
-        <form action="{{ route('student.logout') }}" method="POST">
-            @csrf
-            <button type="submit">Logout</button>
-        </form>
-    </div>
+    @include('partials.nav', ['area' => 'student'])
+
+    <h1>My Courses - {{ $student->name }}</h1>
     <p class="summary">
         Student ID: {{ $student->student_id }} &middot;
         Groups chosen: <strong>{{ count($chosen) }} / {{ $courses->count() }}</strong> courses

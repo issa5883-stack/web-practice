@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+    @include('partials.nav', ['area' => 'public'])
+
     <h1>Hello, {{ auth()->user()->name }}</h1>
     <p>You are logged in.</p>
 
@@ -14,11 +17,5 @@
         <li>Email: {{ auth()->user()->email }}</li>
     </ul>
 
-    <p><a href="{{ route('student.login') }}">Student login (my courses &amp; groups)</a></p>
-
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit">Logout</button>
-    </form>
 </body>
 </html>

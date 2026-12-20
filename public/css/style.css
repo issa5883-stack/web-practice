@@ -69,6 +69,31 @@ a[href$="/create"]:hover {
     text-decoration: none;
 }
 
+/* ===== Main menu (partials/nav.blade.php) ===== */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+.main-nav a {
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    color: var(--text);
+}
+.main-nav a:hover { background: var(--bg); text-decoration: none; }
+.main-nav a.active { background: var(--primary); color: #fff; }
+.main-nav form { margin: 0 0 0 auto; }
+.main-nav button {
+    padding: 8px 14px;
+    background: transparent;
+    color: var(--danger);
+}
+.main-nav button:hover { background: #fef2f2; }
+
 /* ===== Forms ===== */
 label {
     display: inline-block;

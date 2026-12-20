@@ -12,6 +12,10 @@ class StudentAuthController extends Controller
 {
     public function showLogin()
     {
+        if (session()->has('admin_id')) {
+            return redirect()->route('admin.dashboard');
+        }
+
         if (session()->has('student_login_id')) {
             return redirect()->route('my-courses.index');
         }
@@ -35,6 +39,7 @@ class StudentAuthController extends Controller
         }
 
         $request->session()->regenerate();
+        session()->forget('admin_id'); // admin or student, never both
         session(['student_login_id' => $student->id]);
 
         return redirect()->route('my-courses.index');

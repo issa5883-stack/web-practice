@@ -27,5 +27,7 @@
 
         <button type="submit">Login</button>
     </form>
+
+    <p><a href="{{ route('student.login') }}">Student login</a></p>
 </body>
 </html>

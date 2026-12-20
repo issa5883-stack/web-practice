@@ -2,6 +2,8 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
 <body>
+    @include('partials.nav', ['area' => 'public'])
+
     <h2>Users List from API</h2>
     @if(isset($error))
         <p>{{ $error }}</p>

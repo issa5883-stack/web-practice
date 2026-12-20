@@ -9,10 +9,20 @@
             font-family: Tahoma, sans-serif;
             background: linear-gradient(135deg, #0f4c3a, #1a7a5c);
             min-height: 100vh; margin: 0;
-            display: flex; justify-content: center; align-items: center;
+            display: flex; flex-direction: column; align-items: center;
         }
+        /* Main menu in the colors of this page */
+        .main-nav {
+            direction: ltr; width: 100%; box-sizing: border-box; padding: 12px 20px; background: #fff;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+        }
+        .main-nav a { padding: 8px 14px; border-radius: 8px; color: #0f4c3a; text-decoration: none; }
+        .main-nav a:hover { background: #e8f3ef; }
+        .main-nav a.active { background: #0f4c3a; color: #fff; }
+        .main-nav form { margin: 0 0 0 auto; }
+        .main-nav button { padding: 8px 14px; border: 0; background: none; color: #c00; font: inherit; cursor: pointer; }
         .container {
-            background: #fff; padding: 30px; border-radius: 16px;
+            background: #fff; padding: 30px; border-radius: 16px; margin: auto;
             width: 350px; text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,.3);
         }
@@ -26,6 +36,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav', ['area' => 'public'])
 <div class="container">
     <h1>🕌 مواقيت الصلاة</h1>
 

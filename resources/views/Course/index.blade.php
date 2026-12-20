@@ -4,6 +4,8 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+    @include('partials.nav', ['area' => 'admin'])
+
     <h1>course list</h1>
     <h2>search course</h2>
 
@@ -48,6 +50,7 @@
                 </form>
                 <a href="{{ route('course.edit', $course->id) }}">Edit</a>
                 <a href="{{ route('admin.groups.index', ['course' => $course->id]) }}">Groups</a>
+                <a href="{{ route('admin.grades.index', ['course' => $course->id]) }}">Grades</a>
             </td>
         </tr>
         @endforeach

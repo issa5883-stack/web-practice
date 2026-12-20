@@ -4,7 +4,12 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+    @include('partials.nav', ['area' => 'admin'])
+
     <h1>welcome to the admin dashboard</h1>
+    @if(session('error'))
+        <ul style="color: red;"><li>{{ session('error') }}</li></ul>
+    @endif
     <hr>
     <h3>admin information</h3>
     <p>
@@ -18,7 +23,6 @@
     </p>
     <hr>
     <h3>Course groups and times</h3>
-    <p><a href="{{ route('admin.groups.index') }}">+ Add groups to courses</a></p>
     <table>
         <tr>
             <th>Course</th>
@@ -35,16 +39,11 @@
                         <span style="color:#999;">No groups yet</span>
                     @endforelse
                 </td>
-                <td><a href="{{ route('admin.groups.index', ['course' => $course->id]) }}">Manage groups</a></td>
+                <td><a href="{{ route('admin.groups.index', ['course' => $course->id]) }}">Groups</a> <a href="{{ route('admin.grades.index', ['course' => $course->id]) }}">Grades</a></td>
             </tr>
         @empty
             <tr><td colspan="3">No courses yet</td></tr>
         @endforelse
     </table>
-    <hr>
-    <form action="{{ route('admin.logout') }}" method="POST">
-        @csrf
-        <button type="submit">Logout</button>
-    </form>
 </body>
 </html>

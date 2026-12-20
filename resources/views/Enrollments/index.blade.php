@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+    @include('partials.nav', ['area' => 'admin'])
+
     <h1>Enrollments</h1>
 
     @if(session('success'))
